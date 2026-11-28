@@ -182,22 +182,6 @@
       display: block;
     }
 
-    .screen-date-badge {
-      position: absolute;
-      top: calc(18px + env(safe-area-inset-top, 0px));
-      left: 20px;
-      z-index: 4;
-      background: rgba(20, 32, 30, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.2px;
-    }
-
     .top-skip-bar {
       position: fixed;
       top: calc(16px + env(safe-area-inset-top, 0px));
@@ -602,20 +586,18 @@
 
     <main class="screen-stage" id="screen-stage">
 
-      <!-- SLAIDI 1: Badilisha src, alt, onerror na tarehe hapa -->
+      <!-- SLAIDI 1: Badilisha src, alt na onerror hapa -->
       <div class="screen-slide-wrap active" data-index="0">
         <img src="1.j.jpg" alt="Picha 1" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
       </div>
 
-      <!-- SLAIDI 2: Badilisha src, alt, onerror na tarehe hapa -->
+      <!-- SLAIDI 2: Badilisha src, alt na onerror hapa -->
       <div class="screen-slide-wrap" data-index="1">
-        <span class="screen-date-badge">2026-11-28</span>
         <img src="2.j.jpg" alt="Picha 2" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
       </div>
 
-      <!-- SLAIDI 3: Badilisha src, alt, onerror na tarehe hapa -->
+      <!-- SLAIDI 3: Badilisha src, alt na onerror hapa -->
       <div class="screen-slide-wrap" data-index="2">
-        <span class="screen-date-badge">2026-11-28</span>
         <img src="3.j.jpg" alt="Picha 3" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
       </div>
 
