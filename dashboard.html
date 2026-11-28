@@ -18,196 +18,392 @@
     :root {
       --brand: #0e8f80;
       --brand-dark: #0a6b60;
-      --brand-soft: #e3f4f1;
-      --ink: #14201e;
-      --muted: #6b7a77;
-      --line: #e6ecea;
-      --bg: #f4f7f6;
-      --card: #ffffff;
+      --brand-soft: rgba(14, 143, 128, 0.12);
+      --ink: #132220;
+      --muted: #5b6d6a;
+      --line: rgba(255, 255, 255, 0.65);
+      --line-subtle: rgba(19, 34, 32, 0.08);
+      --bg: #eef4f2;
+      --card: rgba(255, 255, 255, 0.68);
+      --card-strong: rgba(255, 255, 255, 0.84);
+      --glass-shadow: 0 12px 34px rgba(15, 42, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.78);
       --gold: #ffb300;
-      --whatsapp: #25D366;
       --danger: #e53935;
-      --radius: 24px;
+      --radius: 26px;
       --container-max: 1200px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       font-family: 'Poppins', sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(14, 143, 128, 0.18), transparent 42%),
+        radial-gradient(circle at 90% 18%, rgba(255, 179, 0, 0.14), transparent 38%),
+        radial-gradient(circle at 75% 88%, rgba(10, 107, 96, 0.15), transparent 45%),
+        var(--bg);
       color: var(--ink);
-      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      min-height: 100vh;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
+
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; }
 
     header {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(244, 247, 246, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 20px rgba(15, 42, 38, 0.04);
     }
+
     .navbar {
       max-width: var(--container-max); margin: 0 auto;
-      padding: 14px 18px;
+      padding: 13px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
+
     .brand { display: flex; align-items: center; gap: 12px; }
-    .header-logo-img { width: 42px; height: 42px; object-fit: cover; border-radius: 12px; background: #fff; }
-    .logo-text { font-size: 18px; font-weight: 800; }
+    .header-logo-img {
+      width: 42px; height: 42px; object-fit: cover; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(14, 143, 128, 0.12);
+    }
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
     .logo-text span { color: var(--brand); }
 
-    .desktop-links { display: none; align-items: center; gap: 24px; list-style: none; }
-    .desktop-links a { font-size: 14px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .desktop-links a.active, .desktop-links a:hover { color: var(--brand); }
+    .desktop-links { display: none; align-items: center; gap: 22px; list-style: none; }
+    .desktop-links a {
+      font-size: 13.5px; font-weight: 600; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .desktop-links a:hover { color: var(--brand); background: rgba(255, 255, 255, 0.6); }
+    .desktop-links a.active {
+      color: var(--brand-dark);
+      background: rgba(14, 143, 128, 0.14);
+      border: 1px solid rgba(14, 143, 128, 0.22);
+    }
 
     .btn-logout {
       padding: 8px 16px; border-radius: 999px;
-      background: #ffebee; color: var(--danger);
+      background: rgba(229, 57, 53, 0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(229, 57, 53, 0.25);
+      color: var(--danger);
       font-size: 12.5px; font-weight: 700;
+      transition: transform 0.15s, background 0.2s;
     }
+    .btn-logout:hover { background: rgba(229, 57, 53, 0.18); transform: translateY(-1px); }
 
-    .main-container { max-width: var(--container-max); margin: 0 auto; padding: 18px; }
+    .main-container { max-width: var(--container-max); margin: 0 auto; padding: 20px 18px; }
 
     .profile-banner {
-      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(10, 107, 96, 0.88), rgba(14, 143, 128, 0.78));
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       color: #fff;
       display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap;
-      box-shadow: 0 12px 28px rgba(14, 143, 128, 0.22);
-      margin-bottom: 22px;
+      gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 18px 38px rgba(10, 107, 96, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      margin-bottom: 24px;
     }
-    .profile-left { display: flex; align-items: center; gap: 14px; }
+    .profile-banner::before {
+      content: "";
+      position: absolute; top: -50%; right: -10%;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .profile-left { display: flex; align-items: center; gap: 15px; position: relative; z-index: 1; }
     .avatar-wrapper { position: relative; cursor: pointer; }
     .agent-avatar-lg {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: rgba(255,255,255,0.2); border: 3px solid #fff;
+      width: 70px; height: 70px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
       display: grid; place-items: center; font-size: 26px; font-weight: 700;
       object-fit: cover; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }
     .agent-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
     .edit-pic-badge {
       position: absolute; bottom: 0; right: 0;
-      width: 24px; height: 24px; border-radius: 50%;
+      width: 25px; height: 25px; border-radius: 50%;
       background: var(--gold); color: var(--ink);
       display: grid; place-items: center; font-size: 12px; font-weight: 700;
-      border: 2px solid #fff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
-    .agent-name-title { font-size: 20px; font-weight: 700; }
-    .agent-phone-sub { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+    .agent-name-title { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+    .agent-phone-sub { font-size: 13px; opacity: 0.94; margin-top: 2px; }
 
-    .stats-wrapper { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stats-wrapper { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
     .stat-pill {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 10px 16px; border-radius: 18px; text-align: center;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 11px 17px; border-radius: 20px; text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
     .stat-num { font-size: 18px; font-weight: 800; }
-    .stat-lbl { font-size: 11px; opacity: 0.9; }
+    .stat-lbl { font-size: 11px; opacity: 0.92; }
 
     .dash-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+
     .card {
-      background: var(--card); border-radius: var(--radius);
-      padding: 22px; box-shadow: 0 6px 22px rgba(20, 32, 30, 0.06);
+      background: var(--card);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--glass-shadow);
       border: 1px solid var(--line);
     }
     .card-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; color: var(--ink); }
 
     .type-switcher {
-      display: flex; background: var(--bg);
+      display: flex;
+      background: rgba(19, 34, 32, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       padding: 5px; border-radius: 999px; margin-bottom: 18px;
     }
     .switch-btn {
       flex: 1; padding: 10px 12px; border-radius: 999px;
       font-size: 13px; font-weight: 600; color: var(--muted); background: transparent;
+      transition: all 0.2s ease;
     }
-    .switch-btn.active { background: var(--brand); color: #fff; }
+    .switch-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(14, 143, 128, 0.28);
+    }
 
     .form-group { margin-bottom: 14px; }
-    .form-label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
     .form-control {
       width: 100%; padding: 12px 16px;
-      border: 1.5px solid var(--line); border-radius: 16px;
-      background: var(--bg); font: inherit; font-size: 13.5px; outline: none;
+      border: 1px solid rgba(19, 34, 32, 0.11);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font: inherit; font-size: 13.5px; color: var(--ink); outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .form-control:focus { border-color: var(--brand); background: #fff; }
+    .form-control:focus {
+      border-color: var(--brand);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 4px rgba(14, 143, 128, 0.12);
+    }
     textarea.form-control { resize: vertical; min-height: 80px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .upload-box {
-      border: 2px dashed #b8d8d3; background: var(--brand-soft);
-      border-radius: 18px; padding: 18px; text-align: center; cursor: pointer; display: block;
+      border: 1.5px dashed rgba(14, 143, 128, 0.45);
+      background: rgba(14, 143, 128, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 20px; padding: 18px; text-align: center; cursor: pointer; display: block;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .upload-box:hover {
+      background: rgba(14, 143, 128, 0.13);
+      border-color: var(--brand);
     }
     .upload-text { font-size: 13px; font-weight: 600; color: var(--brand-dark); }
 
     .btn-submit {
       width: 100%; padding: 14px; border-radius: 999px;
-      background: var(--brand); color: #fff; font-size: 14.5px; font-weight: 700;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff; font-size: 14.5px; font-weight: 700;
       margin-top: 6px;
+      box-shadow: 0 10px 22px rgba(14, 143, 128, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(14, 143, 128, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
     }
     .btn-submit:disabled { opacity: 0.6; }
 
     #form-status {
-      margin-top: 14px; padding: 12px; border-radius: 14px;
+      margin-top: 14px; padding: 12px; border-radius: 16px;
       font-size: 13px; font-weight: 600; text-align: center; display: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    .status-loading { display: block !important; background: var(--brand-soft); color: var(--brand-dark); }
-    .status-success { display: block !important; background: #e8f5e9; color: #2e7d32; }
-    .status-error { display: block !important; background: #ffebee; color: #c62828; }
+    .status-loading { display: block !important; background: rgba(14, 143, 128, 0.14); color: var(--brand-dark); border: 1px solid rgba(14, 143, 128, 0.25); }
+    .status-success { display: block !important; background: rgba(46, 125, 50, 0.14); color: #1b5e20; border: 1px solid rgba(46, 125, 50, 0.25); }
+    .status-error { display: block !important; background: rgba(229, 57, 53, 0.14); color: #b71c1c; border: 1px solid rgba(229, 57, 53, 0.25); }
 
-    .my-items-list { display: flex; flex-direction: column; gap: 12px; max-height: 350px; overflow-y: auto; }
+    .my-items-list { display: flex; flex-direction: column; gap: 11px; max-height: 350px; overflow-y: auto; padding-right: 2px; }
     .my-item-card {
       display: flex; align-items: center; gap: 12px;
       padding: 10px; border-radius: 18px;
-      background: var(--bg); border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 4px 14px rgba(15, 42, 38, 0.04);
     }
-    .my-item-thumb { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: #000; }
+    .my-item-thumb { width: 64px; height: 64px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: #000; }
     .my-item-info { flex: 1; min-width: 0; }
     .my-item-badge {
       display: inline-block; font-size: 10px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px;
-      background: var(--brand-soft); color: var(--brand-dark);
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(14, 143, 128, 0.13); color: var(--brand-dark);
+      border: 1px solid rgba(14, 143, 128, 0.2);
     }
     .my-item-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .my-item-price { font-size: 13px; font-weight: 700; color: var(--brand); }
     .my-item-loc { font-size: 11px; color: var(--muted); }
     .btn-del-item {
       width: 34px; height: 34px; border-radius: 50%;
-      background: #ffebee; color: var(--danger);
+      background: rgba(229, 57, 53, 0.12);
+      border: 1px solid rgba(229, 57, 53, 0.22);
+      color: var(--danger);
       display: grid; place-items: center; flex-shrink: 0;
+      transition: background 0.2s;
     }
+    .btn-del-item:hover { background: rgba(229, 57, 53, 0.2); }
 
     /* Inbox / Messages Styles */
     .msg-card {
-      background: var(--bg); border: 1px solid var(--line);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 18px; padding: 12px 14px; margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 42, 38, 0.04);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .msg-card.active-thread {
+      border-color: rgba(14, 143, 128, 0.55);
+      background: rgba(14, 143, 128, 0.13);
+    }
+    .msg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
     .msg-client { font-size: 13.5px; font-weight: 700; color: var(--ink); }
-    .msg-time { font-size: 10.5px; color: var(--muted); }
+    .msg-time { font-size: 10.5px; color: var(--muted); flex-shrink: 0; }
     .msg-prop { font-size: 12px; font-weight: 600; color: var(--brand); margin-bottom: 6px; }
-    .msg-text { font-size: 12.5px; color: #333; margin-bottom: 8px; line-height: 1.4; }
-    .btn-reply-wa {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: var(--whatsapp); color: #fff; text-decoration: none;
-      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    .msg-text { font-size: 12.5px; color: #263835; margin-bottom: 8px; line-height: 1.4; word-break: break-word; }
+    .btn-reply-inline {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(14, 143, 128, 0.24);
+    }
+    .btn-reply-inline:hover { filter: brightness(1.05); }
+
+    /* Dedicated Single-Client Reply Box inside Dashboard */
+    .inline-chat-panel {
+      display: none;
+      margin-top: 12px;
+      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(14, 143, 128, 0.45);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(14, 143, 128, 0.12);
+    }
+    .inline-chat-panel.open { display: flex; flex-direction: column; }
+    .inline-chat-top {
+      background: linear-gradient(135deg, rgba(14, 143, 128, 0.92), rgba(10, 107, 96, 0.92));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .inline-chat-title { font-size: 13.5px; font-weight: 700; }
+    .inline-chat-sub { font-size: 11px; opacity: 0.92; }
+    .inline-chat-close {
+      background: rgba(255, 255, 255, 0.22); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
+    }
+    .inline-chat-thread {
+      max-height: 240px; overflow-y: auto;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      background: rgba(244, 248, 247, 0.45);
+    }
+    .bubble-row {
+      max-width: 82%; padding: 9px 13px; border-radius: 16px;
+      font-size: 12.5px; line-height: 1.4; word-break: break-word;
+    }
+    .bubble-client {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      align-self: flex-start; border-bottom-left-radius: 4px;
+      box-shadow: 0 3px 10px rgba(15, 42, 38, 0.06);
+    }
+    .bubble-agent {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      align-self: flex-end; border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(14, 143, 128, 0.22);
+    }
+    .bubble-meta { font-size: 10px; opacity: 0.78; margin-top: 3px; }
+    .inline-reply-form {
+      display: flex; gap: 8px; padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .inline-reply-input {
+      flex: 1;
+      border: 1px solid rgba(19, 34, 32, 0.12);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 9px 14px; font: inherit; font-size: 12.5px; color: var(--ink); outline: none;
+    }
+    .inline-reply-input:focus { border-color: var(--brand); }
+    .inline-reply-send {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      padding: 0 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(14, 143, 128, 0.24);
     }
 
     .tabbar {
       position: fixed; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       z-index: 120; max-width: 460px; margin: 0 auto;
-      background: #fff; border-radius: 999px; padding: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 999px; padding: 8px;
       display: flex; justify-content: space-between;
-      box-shadow: 0 10px 30px rgba(20, 32, 30, 0.18);
+      box-shadow: 0 14px 34px rgba(15, 42, 38, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     .tab {
       flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
       padding: 8px 4px; border-radius: 999px;
       font-size: 10.5px; font-weight: 500; color: var(--muted);
+      transition: all 0.2s ease;
     }
     .tab svg { width: 22px; height: 22px; }
-    .tab.active { background: var(--brand); color: #fff; }
+    .tab.active {
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(14, 143, 128, 0.28);
+    }
 
     @media (min-width: 900px) {
       body { padding-bottom: 40px; }
@@ -233,7 +429,7 @@
         <li><a href="dashboard.html" class="active">Dashibodi Yangu</a></li>
       </ul>
 
-      <button class="btn-logout" onclick="logoutAgent()">Toka (Logout)</button>
+      <button type="button" class="btn-logout" onclick="logoutAgent()">Toka (Logout)</button>
     </div>
   </header>
 
@@ -338,11 +534,27 @@
       <!-- Orodha ya Mali, Video, na Jumbe (Inbox) -->
       <div class="card">
         <h2 class="card-title">Usimamizi wa Akaunti Yako</h2>
-        
+
         <!-- Jumbe za Wateja (Inbox) -->
         <div style="font-size:13.5px; font-weight:700; color:var(--brand); margin-bottom:8px;">💬 Jumbe za Wateja (Inbox)</div>
-        <div class="my-items-list" id="my-messages-container" style="margin-bottom: 20px;">
+        <div class="my-items-list" id="my-messages-container" style="margin-bottom: 12px;">
           <p style="text-align:center; color:var(--muted); font-size:12px;">Inapakia jumbe zako...</p>
+        </div>
+
+        <!-- Sehemu ya Kujibu Mteja Husika Papo Hapo Ndani ya Dashibodi -->
+        <div id="inline-chat-panel" class="inline-chat-panel" aria-live="polite">
+          <div class="inline-chat-top">
+            <div>
+              <div id="inline-chat-client" class="inline-chat-title">Chumba cha Mteja</div>
+              <div id="inline-chat-meta" class="inline-chat-sub">Mazungumzo binafsi</div>
+            </div>
+            <button type="button" class="inline-chat-close" onclick="closeInlineReply()" aria-label="Funga chumba">&times;</button>
+          </div>
+          <div id="inline-chat-thread" class="inline-chat-thread"></div>
+          <form id="inline-reply-form" class="inline-reply-form" onsubmit="sendInlineReply(event)">
+            <input type="text" id="inline-reply-input" class="inline-reply-input" placeholder="Andika jibu lako hapa..." autocomplete="off" required>
+            <button type="submit" id="inline-reply-send" class="inline-reply-send">Tuma</button>
+          </form>
         </div>
 
         <div style="font-size:13.5px; font-weight:700; color:var(--brand); margin-bottom:8px;">🏠 Mali Zako (Picha)</div>
@@ -381,10 +593,23 @@
   <script>
     const SUPABASE_URL = 'https://fwpzpihwxylnyejthnxq.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3cHpwaWh3eHlsbnllanRobnhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0ODE2ODAsImV4cCI6MjEwNzA1NzY4MH0.SMaJxy35YVHs4_Lj1C4v72V069CJEypvxsBhjC65h6I';
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const WEBHOOK_URL = 'webhook-chat.php';
+
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      realtime: { params: { eventsPerSecond: 10 } }
+    });
 
     let currentAgent = JSON.parse(localStorage.getItem('dalali_user'));
     let currentPostType = 'property';
+    let allAgentMessages = [];
+    let activeReplyTarget = null;
+    let dashboardRealtimeChannel = null;
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
 
     function renderAgentProfile() {
       if (!currentAgent) {
@@ -397,7 +622,7 @@
 
       const avatarBox = document.getElementById('agent-avatar-box');
       if (currentAgent.avatar_url) {
-        avatarBox.innerHTML = `<img src="${currentAgent.avatar_url}" alt="${currentAgent.full_name}">`;
+        avatarBox.innerHTML = `<img src="${esc(currentAgent.avatar_url)}" alt="${esc(currentAgent.full_name)}">`;
       } else {
         avatarBox.innerText = currentAgent.full_name.charAt(0).toUpperCase();
       }
@@ -531,39 +756,213 @@
       }
     });
 
+    function openInlineReplyById(msgId) {
+      const msg = allAgentMessages.find(m => String(m.id) === String(msgId));
+      if (!msg) return;
+
+      activeReplyTarget = {
+        sessionId: msg.session_id || null,
+        clientName: msg.client_name || 'Mteja wa Tovuti',
+        clientPhone: msg.client_phone || 'Haijawekwa',
+        propertyTitle: msg.property_title || 'Mazungumzo ya Moja kwa Moja'
+      };
+
+      const panel = document.getElementById('inline-chat-panel');
+      panel.classList.add('open');
+
+      document.getElementById('inline-chat-client').textContent = `👤 ${activeReplyTarget.clientName}`;
+      document.getElementById('inline-chat-meta').textContent = activeReplyTarget.sessionId
+        ? `Chumba cha siri: ${activeReplyTarget.sessionId.slice(0, 14)}... • ${activeReplyTarget.propertyTitle}`
+        : `Simu: ${activeReplyTarget.clientPhone} • ${activeReplyTarget.propertyTitle}`;
+
+      renderMessagesInbox();
+      renderInlineThread();
+      document.getElementById('inline-reply-input').focus();
+    }
+
+    function closeInlineReply() {
+      activeReplyTarget = null;
+      document.getElementById('inline-chat-panel').classList.remove('open');
+      renderMessagesInbox();
+    }
+
+    function getFilteredThreadMessages() {
+      if (!activeReplyTarget) return [];
+      const ascMessages = [...allAgentMessages].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+      if (activeReplyTarget.sessionId) {
+        return ascMessages.filter(m => String(m.session_id) === String(activeReplyTarget.sessionId));
+      }
+
+      return ascMessages.filter(m =>
+        (m.client_name || 'Mteja wa Tovuti') === activeReplyTarget.clientName &&
+        (m.client_phone || 'Haijawekwa') === activeReplyTarget.clientPhone
+      );
+    }
+
+    function renderInlineThread() {
+      const threadEl = document.getElementById('inline-chat-thread');
+      if (!activeReplyTarget) return;
+
+      const threadMsgs = getFilteredThreadMessages();
+      if (threadMsgs.length === 0) {
+        threadEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px;">Hakuna ujumbe katika chumba hiki bado.</div>`;
+        return;
+      }
+
+      threadEl.innerHTML = threadMsgs.map(m => {
+        const isAgent = m.sender_type === 'agent';
+        const timeStr = m.created_at
+          ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : '';
+        return `
+          <div class="bubble-row ${isAgent ? 'bubble-agent' : 'bubble-client'}">
+            <div>${esc(m.message_text)}</div>
+            <div class="bubble-meta">${isAgent ? 'Wewe (Dalali)' : esc(m.client_name || 'Mteja')} ${timeStr ? '• ' + esc(timeStr) : ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      threadEl.scrollTop = threadEl.scrollHeight;
+    }
+
+    function renderMessagesInbox() {
+      const msgContainer = document.getElementById('my-messages-container');
+      const clientOnlyMsgs = allAgentMessages.filter(m => m.sender_type !== 'agent');
+      document.getElementById('my-msgs-count').innerText = clientOnlyMsgs.length;
+
+      if (!clientOnlyMsgs || clientOnlyMsgs.length === 0) {
+        msgContainer.innerHTML = `<p style="color:var(--muted); font-size:12px; text-align:center; padding:10px 0;">Bado hakuna ujumbe kutoka kwa wateja.</p>`;
+        return;
+      }
+
+      msgContainer.innerHTML = clientOnlyMsgs.map(m => {
+        const isSelected = activeReplyTarget && (
+          (activeReplyTarget.sessionId && m.session_id && String(activeReplyTarget.sessionId) === String(m.session_id)) ||
+          (!activeReplyTarget.sessionId && (m.client_name || 'Mteja wa Tovuti') === activeReplyTarget.clientName && (m.client_phone || 'Haijawekwa') === activeReplyTarget.clientPhone)
+        );
+
+        return `
+          <div class="msg-card ${isSelected ? 'active-thread' : ''}">
+            <div class="msg-header">
+              <span class="msg-client">👤 ${esc(m.client_name || 'Mteja wa Tovuti')} (${esc(m.client_phone || 'Haijawekwa')})</span>
+              <span class="msg-time">${m.created_at ? new Date(m.created_at).toLocaleDateString() : ''}</span>
+            </div>
+            <div class="msg-prop">🏠 ${esc(m.property_title || 'Mazungumzo ya Moja kwa Moja')}</div>
+            <div class="msg-text">"${esc(m.message_text)}"</div>
+            <button type="button" class="btn-reply-inline" onclick="openInlineReplyById('${esc(m.id)}')">
+              💬 Jibu Mteja Huyu Hapa
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function sendInlineReply(e) {
+      e.preventDefault();
+      if (!activeReplyTarget) return;
+
+      const input = document.getElementById('inline-reply-input');
+      const sendBtn = document.getElementById('inline-reply-send');
+      const replyText = input.value.trim();
+      if (!replyText) return;
+
+      input.value = '';
+      sendBtn.disabled = true;
+
+      const payload = {
+        agent_id: currentAgent.id,
+        session_id: activeReplyTarget.sessionId,
+        client_name: activeReplyTarget.clientName,
+        client_phone: activeReplyTarget.clientPhone,
+        property_title: activeReplyTarget.propertyTitle,
+        message_text: replyText,
+        sender_type: 'agent'
+      };
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('messages')
+          .insert([payload])
+          .select()
+          .single();
+
+        if (error) {
+          alert('Imeshindikana kutuma jibu: ' + error.message);
+          return;
+        }
+
+        const saved = data || { ...payload, id: 'temp_' + Date.now(), created_at: new Date().toISOString() };
+        if (!allAgentMessages.some(item => String(item.id) === String(saved.id))) {
+          allAgentMessages.unshift(saved);
+        }
+        renderInlineThread();
+
+        fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            event: 'chat.reply.sent',
+            sent_at: new Date().toISOString(),
+            data: saved
+          })
+        }).catch(() => {});
+      } catch (err) {
+        alert('Hitilafu ya mtandao: ' + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    function subscribeDashboardMessages() {
+      if (dashboardRealtimeChannel) {
+        supabaseClient.removeChannel(dashboardRealtimeChannel);
+        dashboardRealtimeChannel = null;
+      }
+
+      dashboardRealtimeChannel = supabaseClient
+        .channel(`dashboard-agent-msgs-${currentAgent.id}`)
+        .on(
+          'postgres_changes',
+          {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'messages',
+            filter: `agent_id=eq.${currentAgent.id}`
+          },
+          (payload) => {
+            const incoming = payload.new;
+            if (!incoming) return;
+            if (!allAgentMessages.some(m => String(m.id) === String(incoming.id))) {
+              allAgentMessages.unshift(incoming);
+            }
+            renderMessagesInbox();
+            if (activeReplyTarget) {
+              const matchesThread = activeReplyTarget.sessionId
+                ? String(incoming.session_id) === String(activeReplyTarget.sessionId)
+                : ((incoming.client_name || 'Mteja wa Tovuti') === activeReplyTarget.clientName && (incoming.client_phone || 'Haijawekwa') === activeReplyTarget.clientPhone);
+              if (matchesThread) {
+                renderInlineThread();
+              }
+            }
+          }
+        )
+        .subscribe();
+    }
+
     async function loadDashboardData() {
       // 1. Pakia Jumbe (Inbox)
-      const msgContainer = document.getElementById('my-messages-container');
       const { data: msgs } = await supabaseClient
         .from('messages')
         .select('*')
         .eq('agent_id', currentAgent.id)
         .order('created_at', { ascending: false });
 
-      document.getElementById('my-msgs-count').innerText = msgs ? msgs.length : 0;
-
-      if (!msgs || msgs.length === 0) {
-        msgContainer.innerHTML = `<p style="color:var(--muted); font-size:12px; text-align:center; padding:10px 0;">Bado hakuna ujumbe kutoka kwa wateja.</p>`;
-      } else {
-        msgContainer.innerHTML = msgs.map(m => {
-          let cleanPhone = String(m.client_phone || '').replace(/\D/g, '');
-          if (cleanPhone.startsWith('0')) cleanPhone = '255' + cleanPhone.substring(1);
-          const waText = encodeURIComponent(`Habari ${m.client_name}, nimepokea ujumbe wako kuhusu "${m.property_title}": ${m.message_text}`);
-          
-          return `
-            <div class="msg-card">
-              <div class="msg-header">
-                <span class="msg-client">👤 ${m.client_name} (${m.client_phone})</span>
-                <span class="msg-time">${new Date(m.created_at).toLocaleDateString()}</span>
-              </div>
-              <div class="msg-prop">🏠 ${m.property_title || 'Mali'}</div>
-              <div class="msg-text">"${m.message_text}"</div>
-              <a href="https://wa.me/${cleanPhone}?text=${waText}" target="_blank" class="btn-reply-wa">
-                💬 Jibu kupitia WhatsApp
-              </a>
-            </div>
-          `;
-        }).join('');
+      allAgentMessages = Array.isArray(msgs) ? msgs : [];
+      renderMessagesInbox();
+      if (activeReplyTarget) {
+        renderInlineThread();
       }
 
       // 2. Pakia Mali (Properties)
@@ -581,14 +980,14 @@
       } else {
         propContainer.innerHTML = props.map(item => `
           <div class="my-item-card">
-            <img src="${item.image_url || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=200'}" class="my-item-thumb" alt="${item.title}">
+            <img src="${esc(item.image_url || 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=200')}" class="my-item-thumb" alt="${esc(item.title)}">
             <div class="my-item-info">
-              <span class="my-item-badge">${item.category}</span>
-              <div class="my-item-title">${item.title}</div>
+              <span class="my-item-badge">${esc(item.category)}</span>
+              <div class="my-item-title">${esc(item.title)}</div>
               <div class="my-item-price">Tsh ${Number(item.price).toLocaleString()}</div>
-              <div class="my-item-loc">📍 ${item.location}</div>
+              <div class="my-item-loc">📍 ${esc(item.location)}</div>
             </div>
-            <button type="button" class="btn-del-item" onclick="deleteItem('properties', '${item.id}')" title="Futa">🗑️</button>
+            <button type="button" class="btn-del-item" onclick="deleteItem('properties', '${esc(item.id)}')" title="Futa">🗑️</button>
           </div>
         `).join('');
       }
@@ -608,14 +1007,14 @@
       } else {
         reelContainer.innerHTML = reels.map(item => `
           <div class="my-item-card">
-            <video src="${item.video_url}" class="my-item-thumb" muted></video>
+            <video src="${esc(item.video_url)}" class="my-item-thumb" muted></video>
             <div class="my-item-info">
               <span class="my-item-badge">Video Reel</span>
-              <div class="my-item-title">${item.title}</div>
+              <div class="my-item-title">${esc(item.title)}</div>
               <div class="my-item-price">Tsh ${Number(item.price).toLocaleString()}</div>
-              <div class="my-item-loc">📍 ${item.location}</div>
+              <div class="my-item-loc">📍 ${esc(item.location)}</div>
             </div>
-            <button type="button" class="btn-del-item" onclick="deleteItem('reels', '${item.id}')" title="Futa">🗑️</button>
+            <button type="button" class="btn-del-item" onclick="deleteItem('reels', '${esc(item.id)}')" title="Futa">🗑️</button>
           </div>
         `).join('');
       }
@@ -629,6 +1028,7 @@
 
     renderAgentProfile();
     loadDashboardData();
+    subscribeDashboardMessages();
   </script>
 </body>
 </html>

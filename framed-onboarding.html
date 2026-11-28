@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e8f80">
+  <title>DalaliFasta — Mwongozo wa Kioo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #0e8f80;
+      --brand-dark: #0a6b60;
+      --ink: #14201e;
+      --muted: #6b7a77;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+      background: #ffffff;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Kioo cha picha kinachojaza skrini yote bila kibox */
+    .screen-stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #f4f7f6;
+    }
+
+    .screen-slide-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.45s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .screen-slide-wrap.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .screen-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Beji ya tarehe juu kushoto kwenye kioo */
+    .screen-date-badge {
+      position: absolute;
+      top: calc(18px + env(safe-area-inset-top, 0px));
+      left: 20px;
+      z-index: 4;
+      background: rgba(20, 32, 30, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    /* Skip juu kulia kwenye kioo */
+    .top-skip-bar {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      right: 20px;
+      z-index: 10;
+    }
+
+    .skip-btn {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .skip-btn:hover {
+      background: #ffffff;
+    }
+
+    /* Dots na kitufe cha Next -> chini juu ya kioo */
+    .bottom-overlay {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 36px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 55%, rgba(255, 255, 255, 0));
+    }
+
+    .bottom-inner {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 6px;
+      border-radius: 999px;
+      background: #cfd9d6;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--brand);
+    }
+
+    .next-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(14, 143, 128, 0.25);
+      transition: background 0.2s ease, transform 0.12s ease;
+    }
+
+    .next-btn:hover { background: var(--brand-dark); }
+    .next-btn:active { transform: scale(0.99); }
+  </style>
+</head>
+<body>
+
+  <div class="top-skip-bar">
+    <button type="button" class="skip-btn" onclick="onSkipClick()">Skip</button>
+  </div>
+
+  <main class="screen-stage" id="screen-stage">
+
+    <!-- SLAIDI 1: Badilisha src, alt, onerror na tarehe hapa -->
+    <div class="screen-slide-wrap active" data-index="0">
+      <span class="screen-date-badge">2026-11-28</span>
+      <img src="1.j.jpg" alt="Picha 1" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
+    </div>
+
+    <!-- SLAIDI 2: Badilisha src, alt, onerror na tarehe hapa -->
+    <div class="screen-slide-wrap" data-index="1">
+      <span class="screen-date-badge">2026-11-28</span>
+      <img src="2.j.jpg" alt="Picha 2" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
+    </div>
+
+    <!-- SLAIDI 3: Badilisha src, alt, onerror na tarehe hapa -->
+    <div class="screen-slide-wrap" data-index="2">
+      <span class="screen-date-badge">2026-11-28</span>
+      <img src="3.j.jpg" alt="Picha 3" class="screen-slide-img" onerror="this.src='https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1080'">
+    </div>
+
+  </main>
+
+  <div class="bottom-overlay">
+    <div class="bottom-inner">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <button type="button" class="next-btn" id="next-btn" onclick="onNextClick()">
+        Next &rarr;
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const wraps = Array.from(document.querySelectorAll('#screen-stage .screen-slide-wrap'));
+    const dotsEl = document.getElementById('dots');
+    const nextBtn = document.getElementById('next-btn');
+    let activeIndex = 0;
+
+    function syncSlides() {
+      wraps.forEach((wrap, idx) => {
+        wrap.classList.toggle('active', idx === activeIndex);
+      });
+
+      dotsEl.innerHTML = wraps.map((_, idx) =>
+        `<span class="dot ${idx === activeIndex ? 'active' : ''}"></span>`
+      ).join('');
+
+      const isLast = activeIndex === wraps.length - 1;
+      nextBtn.innerHTML = isLast ? 'Anza &rarr;' : 'Next &rarr;';
+    }
+
+    function onNextClick() {
+      if (activeIndex < wraps.length - 1) {
+        activeIndex += 1;
+        syncSlides();
+      } else {
+        onFinish();
+      }
+    }
+
+    function onSkipClick() {
+      onFinish();
+    }
+
+    function onFinish() {
+      window.location.href = 'index.html';
+    }
+
+    syncSlides();
+  </script>
+</body>
+</html>

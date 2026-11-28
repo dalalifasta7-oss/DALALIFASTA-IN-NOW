@@ -2,145 +2,728 @@
 <html lang="sw">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e8f80">
   <title>Chat na Dalali - DalaliFasta</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --brand: #0e8f80;
       --brand-dark: #0a6b60;
-      --bg: #f4f7f6;
-      --card: #ffffff;
+      --brand-soft: #e3f4f1;
       --ink: #14201e;
       --muted: #6b7a77;
       --line: #e6ecea;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --gold: #ffb300;
+      --radius: 22px;
+      --container-max: 960px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-    body { background: var(--bg); color: var(--ink); display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px; position: sticky; top: 0; z-index: 100; }
-    .navbar { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .back-link { font-size: 14px; font-weight: 600; color: var(--brand); text-decoration: none; }
-    .chat-wrapper { max-width: 800px; width: 100%; margin: 20px auto; padding: 0 16px; flex: 1; display: flex; flex-direction: column; }
-    .chat-container { background: var(--card); border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.06); display: flex; flex-direction: column; height: 75vh; border: 1px solid var(--line); overflow: hidden; }
-    .chat-header { background: var(--brand); color: #fff; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
-    .agent-avatar { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center; font-weight: 700; }
-    .agent-info h3 { font-size: 15px; font-weight: 600; }
-    .agent-info span { font-size: 11.5px; opacity: 0.9; display: block; }
-    .chat-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #fafcfc; }
-    .chat-msg { max-width: 78%; padding: 12px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.5; }
-    .chat-msg.client { background: var(--brand); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .chat-msg.agent { background: #e3f4f1; color: var(--ink); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .chat-input-box { padding: 14px; background: #fff; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; }
-    .chat-input { flex: 1; padding: 12px 18px; border: 1.5px solid var(--line); border-radius: 999px; outline: none; font-size: 14px; }
-    .chat-input:focus { border-color: var(--brand); }
-    .chat-send-btn { background: var(--brand); color: #fff; width: 45px; height: 45px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: none; }
-    .chat-send-btn:hover { background: var(--brand-dark); }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 200px);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .navbar {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .brand-title span {
+      color: var(--brand);
+    }
+
+    .header-spacer {
+      width: 84px;
+    }
+
+    .chat-page {
+      max-width: var(--container-max);
+      width: 100%;
+      margin: 16px auto 20px;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-shell {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(20, 32, 30, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 115px);
+      min-height: 520px;
+    }
+
+    .agent-picker-bar {
+      background: #fafcfc;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+    }
+
+    .picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .picker-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .picker-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .agents-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: none;
+    }
+
+    .agents-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .agent-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .agent-chip:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .agent-chip.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(14, 143, 128, 0.25);
+    }
+
+    .agent-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .agent-chip.active .agent-chip-dot {
+      background: #fff;
+    }
+
+    .active-dalali-header {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dalali-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .dalali-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--brand-dark);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dalali-meta {
+      min-width: 0;
+    }
+
+    .dalali-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dalali-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .property-tag {
+      background: var(--gold);
+      color: var(--ink);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    .messages-area {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg);
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 11px 15px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      word-break: break-word;
+      box-shadow: 0 3px 10px rgba(20, 32, 30, 0.05);
+    }
+
+    .msg-bubble.incoming {
+      align-self: flex-start;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-bubble.outgoing {
+      align-self: flex-end;
+      background: var(--brand);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-sender {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      opacity: 0.85;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      padding: 24px;
+      background: #fff;
+      border: 1px dashed var(--brand);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 440px;
+    }
+
+    .empty-state strong {
+      color: var(--brand-dark);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .chat-input-bar {
+      padding: 12px 16px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .chat-input:focus {
+      border-color: var(--brand);
+      background: #fff;
+    }
+
+    .send-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(14, 143, 128, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .send-btn:hover {
+      background: var(--brand-dark);
+      transform: scale(1.05);
+    }
+
+    .send-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    @media (max-width: 600px) {
+      .header-spacer,
+      .property-tag {
+        display: none;
+      }
+      .msg-bubble {
+        max-width: 88%;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <div class="navbar">
-      <a href="index.html" class="back-link">← Rudi Nyumbani</a>
-      <div style="font-weight: 600; font-size: 14px;" id="propertyTitleHeader">DalaliFasta Chat</div>
+      <a href="index.html" class="back-btn">← Nyumbani</a>
+      <div class="brand-title">Dalali<span>Fasta</span> Chat</div>
+      <div class="header-spacer"></div>
     </div>
   </header>
 
-  <main class="chat-wrapper">
-    <div class="chat-container">
-      <div class="chat-header">
-        <div class="agent-avatar" id="agentAvatar">D</div>
-        <div class="agent-info">
-          <h3 id="agentName">Inatafuta Dalali...</h3>
-          <span id="agentStatus">Supabase Live Connected</span>
+  <main class="chat-page">
+    <div class="chat-shell">
+
+      <div class="agent-picker-bar">
+        <div class="picker-top">
+          <span class="picker-label">Chagua Dalali</span>
+          <span class="picker-hint">Chumba cha siri cha kifaa chako pekee</span>
+        </div>
+        <div id="agentsStrip" class="agents-strip">
+          <span class="agent-chip active" data-id="general" data-name="Dalali Mtaalam">
+            <span class="agent-chip-dot"></span>
+            Dalali Mtaalam
+          </span>
         </div>
       </div>
 
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-msg agent">Habari! Unazungumza na dalali wa mali hii kupitia mfumo salama wa Supabase. Andika ujumbe wako.</div>
+      <div class="active-dalali-header">
+        <div class="dalali-profile">
+          <div id="dalaliAvatar" class="dalali-avatar">D</div>
+          <div class="dalali-meta">
+            <div id="dalaliName" class="dalali-name">Dalali Mtaalam</div>
+            <div id="dalaliSub" class="dalali-sub">Siri ya Mazungumzo Imehifadhiwa</div>
+          </div>
+        </div>
+        <div id="propertyTag" class="property-tag">Mali Yote</div>
       </div>
 
-      <form class="chat-input-box" id="chatForm" onsubmit="sendChatMessage(event)">
-        <input type="text" id="chatInput" class="chat-input" placeholder="Andika ujumbe wako hapa..." required autocomplete="off">
-        <button type="submit" class="chat-send-btn">➤</button>
+      <div id="messagesArea" class="messages-area">
+        <div class="empty-state">
+          <strong>Sehemu Yako ya Siri ya Kuchati</strong>
+          Hakuna ujumbe wa mtu mwingine unaoweza kuonekana hapa. Ukichati, jumbe zako zitatunzwa kwa kifaa hiki pekee.
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-input-bar" onsubmit="sendMessage(event)">
+        <input
+          type="text"
+          id="messageInput"
+          class="chat-input"
+          placeholder="Andika ujumbe wako hapa..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="send-btn" aria-label="Tuma ujumbe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
       </form>
+
     </div>
   </main>
 
   <script>
     const SUPABASE_URL = 'https://fwpzpihwxylnyejthnxq.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ3cHpwaWh3eHlsbnllanRobnhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0ODE2ODAsImV4cCI6MjEwNzA1NzY4MH0.SMaJxy35YVHs4_Lj1C4v72V069CJEypvxsBhjC65h6I';
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const WEBHOOK_URL = 'webhook-chat.php';
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const agentId = urlParams.get('agent_id') || 'general';
-    const agentName = urlParams.get('agent_name') || 'Dalali Mtaalam';
-    const propertyTitle = urlParams.get('property_title') || 'Mali ya Kupanga/Inauzwa';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      realtime: { params: { eventsPerSecond: 10 } }
+    });
 
-    // Weka taarifa za dalali na nyumba kwenye kichwa cha ukurasa
-    document.getElementById('agentName').textContent = decodeURIComponent(agentName);
-    document.getElementById('agentAvatar').textContent = decodeURIComponent(agentName).charAt(0).toUpperCase();
-    document.getElementById('propertyTitleHeader').textContent = 'Mali: ' + decodeURIComponent(propertyTitle);
+    const params = new URLSearchParams(window.location.search);
+    const initialAgentId = decodeURIComponent(params.get('agent_id') || 'general');
+    const initialAgentName = decodeURIComponent(params.get('agent_name') || 'Dalali Mtaalam');
+    const propertyTitle = decodeURIComponent(params.get('property_title') || 'Mali Yote');
 
-    // Pakia jumbe zilizopo kutoka Supabase
-    async function loadMessages() {
-      const { data, error } = await supabaseClient
-        .from('chats')
-        .select('*')
-        .eq('agent_id', agentId)
-        .order('created_at', { ascending: true });
+    const SESSION_STORAGE_KEY = 'dalalifasta_private_chat_session_id';
 
-      if (error) {
-        console.error('Hitilafu ya kupakia jumbe:', error);
-        return;
+    function generateSessionId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return 'sess_' + window.crypto.randomUUID();
+      }
+      return 'sess_' + Date.now() + '_' + Math.random().toString(36).substring(2, 12);
+    }
+
+    function getOrCreateSessionId() {
+      let sid = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!sid) {
+        sid = generateSessionId();
+        localStorage.setItem(SESSION_STORAGE_KEY, sid);
+      }
+      return sid;
+    }
+
+    const privateSessionId = getOrCreateSessionId();
+    let currentAgent = { id: initialAgentId, name: initialAgentName, phone: '' };
+    let activeChannel = null;
+    const seenIds = new Set();
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('dalaliName').textContent = currentAgent.name;
+      document.getElementById('dalaliAvatar').textContent = (currentAgent.name || 'D').charAt(0).toUpperCase();
+      document.getElementById('dalaliSub').textContent = currentAgent.phone
+        ? `Simu: ${currentAgent.phone} • Chumba Chako cha Siri`
+        : 'Chumba Chako cha Siri • Mtandaoni';
+      document.getElementById('propertyTag').textContent = propertyTitle;
+    }
+
+    async function loadAgentsStrip() {
+      const strip = document.getElementById('agentsStrip');
+      let agentsList = [];
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('agents')
+          .select('id, full_name, phone_number')
+          .limit(25);
+
+        if (!error && data && data.length > 0) {
+          agentsList = data.map(a => ({
+            id: String(a.id),
+            name: a.full_name || 'Dalali',
+            phone: a.phone_number || ''
+          }));
+        } else {
+          const { data: propData } = await supabaseClient
+            .from('properties')
+            .select('agents:agent_id (id, full_name, phone_number)');
+
+          if (propData && propData.length > 0) {
+            const map = new Map();
+            propData.forEach(p => {
+              if (p.agents && p.agents.id && !map.has(String(p.agents.id))) {
+                map.set(String(p.agents.id), {
+                  id: String(p.agents.id),
+                  name: p.agents.full_name || 'Dalali',
+                  phone: p.agents.phone_number || ''
+                });
+              }
+            });
+            agentsList = Array.from(map.values());
+          }
+        }
+      } catch (err) {
+        console.error('Hitilafu ya kupakia madalali:', err);
       }
 
-      const chatBox = document.getElementById('chatMessages');
-      if (data && data.length > 0) {
-        chatBox.innerHTML = data.map(m => `
-          <div class="chat-msg ${m.sender}">
-            <b>${m.sender === 'client' ? 'Wewe' : agentName}:</b> ${m.message}
-          </div>
-        `).join('');
-        chatBox.scrollTop = chatBox.scrollHeight;
+      if (!agentsList.some(a => a.id === currentAgent.id)) {
+        agentsList.unshift({
+          id: currentAgent.id,
+          name: currentAgent.name,
+          phone: currentAgent.phone
+        });
+      }
+
+      strip.innerHTML = agentsList.map(ag => {
+        const activeClass = ag.id === currentAgent.id ? 'active' : '';
+        return `
+          <button
+            type="button"
+            class="agent-chip ${activeClass}"
+            onclick="selectAgent('${esc(ag.id)}', '${esc(ag.name)}', '${esc(ag.phone)}')"
+          >
+            <span class="agent-chip-dot"></span>
+            ${esc(ag.name)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBubble(msg) {
+      if (msg.id && seenIds.has(msg.id)) return;
+      if (msg.id) seenIds.add(msg.id);
+
+      const area = document.getElementById('messagesArea');
+      const placeholder = area.querySelector('.empty-state');
+      if (placeholder) placeholder.remove();
+
+      const isAgent = msg.sender_type === 'agent' || msg.sender === 'agent';
+      const bubble = document.createElement('div');
+      bubble.className = `msg-bubble ${isAgent ? 'incoming' : 'outgoing'}`;
+
+      const senderLabel = isAgent ? currentAgent.name : 'Wewe';
+      const content = msg.message_text || msg.message || '';
+
+      bubble.innerHTML = `<span class="msg-sender">${esc(senderLabel)}</span>${esc(content)}`;
+      area.appendChild(bubble);
+      area.scrollTop = area.scrollHeight;
+    }
+
+    async function loadMessagesHttp() {
+      const area = document.getElementById('messagesArea');
+      seenIds.clear();
+      area.innerHTML = `
+        <div class="empty-state">
+          <strong>Inapakia chumba chako cha siri na ${esc(currentAgent.name)}...</strong>
+          Tafadhali subiri kwa sekunde chache.
+        </div>
+      `;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('messages')
+          .select('*')
+          .eq('agent_id', currentAgent.id)
+          .eq('session_id', privateSessionId)
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          area.innerHTML = `<div class="empty-state"><strong>Hitilafu:</strong> ${esc(error.message)}</div>`;
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          area.innerHTML = `
+            <div class="empty-state">
+              <strong>Chumba Kipya na ${esc(currentAgent.name)}</strong>
+              Hakuna mazungumzo ya mtu mwingine yanayoonekana hapa. Anza kuchati na dalali sasa.
+            </div>
+          `;
+          return;
+        }
+
+        area.innerHTML = '';
+        data.forEach(renderBubble);
+      } catch (err) {
+        area.innerHTML = `<div class="empty-state"><strong>Hitilafu ya mtandao:</strong> ${esc(err.message)}</div>`;
       }
     }
 
-    // Tuma ujumbe mpya kwenda Supabase
-    async function sendChatMessage(e) {
+    function subscribeWebSocket() {
+      if (activeChannel) {
+        supabaseClient.removeChannel(activeChannel);
+        activeChannel = null;
+      }
+
+      activeChannel = supabaseClient
+        .channel(`private-chat-${currentAgent.id}-${privateSessionId}`)
+        .on(
+          'postgres_changes',
+          {
+            event: 'INSERT',
+            schema: 'public',
+            table: 'messages',
+            filter: `session_id=eq.${privateSessionId}`
+          },
+          (payload) => {
+            const incomingRow = payload.new;
+            if (incomingRow && String(incomingRow.agent_id) === String(currentAgent.id)) {
+              renderBubble(incomingRow);
+            }
+          }
+        )
+        .subscribe();
+    }
+
+    async function fireWebhook(payloadRow) {
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Webhook-Source': 'dalalifasta-chat-html'
+          },
+          body: JSON.stringify({
+            event: 'chat.message.sent',
+            sent_at: new Date().toISOString(),
+            data: payloadRow
+          })
+        });
+      } catch (err) {
+        console.warn('Webhook haijafikiwa:', err);
+      }
+    }
+
+    async function sendMessage(e) {
       e.preventDefault();
-      const input = document.getElementById('chatInput');
+      const input = document.getElementById('messageInput');
       const text = input.value.trim();
       if (!text) return;
 
-      const { error } = await supabaseClient.from('chats').insert([
-        {
-          agent_id: agentId,
-          property_title: propertyTitle,
-          sender: 'client',
-          message: text
-        }
-      ]);
+      input.value = '';
 
-      if (!error) {
-        input.value = '';
-        loadMessages();
-      } else {
+      const row = {
+        agent_id: currentAgent.id,
+        session_id: privateSessionId,
+        client_name: 'Mteja wa DalaliFasta',
+        client_phone: 'Haijawekwa',
+        property_title: propertyTitle,
+        message_text: text,
+        sender_type: 'client'
+      };
+
+      const { data, error } = await supabaseClient
+        .from('messages')
+        .insert([row])
+        .select()
+        .single();
+
+      if (error) {
         alert('Imeshindwa kutuma ujumbe: ' + error.message);
+        return;
       }
+
+      const savedRow = data || row;
+      renderBubble(savedRow);
+      await fireWebhook(savedRow);
     }
 
-    // Pakia jumbe ukifungua ukurasa
-    loadMessages();
+    async function selectAgent(id, name, phone) {
+      currentAgent = { id, name, phone };
+      updateHeaderUI();
+      await loadAgentsStrip();
+      await loadMessagesHttp();
+      subscribeWebSocket();
+    }
 
-    // Sikiliza kama kuna ujumbe mpya kwa wakati halisi (Realtime Subscription)
-    supabaseClient
-      .channel('public:chats')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chats', filter: `agent_id=eq.${agentId}` }, payload => {
-        loadMessages();
-      })
-      .subscribe();
+    updateHeaderUI();
+    loadAgentsStrip();
+    loadMessagesHttp();
+    subscribeWebSocket();
   </script>
 </body>
 </html>
